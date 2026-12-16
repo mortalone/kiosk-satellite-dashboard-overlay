@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "dashboard-overlay",
   "name": "Dashboard Overlay",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAndroidSdk": 26,
   "entryClass": "me.jxl.kiosk.plugins.dashboardoverlay.DashboardOverlayPlugin",
   "description": "Floating Home Assistant dashboard overlay for Kiosk Satellite screensavers with transparent background support, configurable size/position/opacity, touch passthrough and two-way HA controls.",
@@ -199,19 +199,26 @@
   ],
   "commands": [
     {
-      "name": "reloadOverlay",
+      "id": "reloadOverlay",
       "title": "Reload dashboard overlay",
       "description": "Reloads the currently displayed dashboard overlay."
     },
     {
-      "name": "showOverlay",
+      "id": "showOverlay",
       "title": "Enable dashboard overlay",
       "description": "Enables the dashboard overlay."
     },
     {
-      "name": "hideOverlay",
+      "id": "hideOverlay",
       "title": "Disable dashboard overlay",
       "description": "Disables the dashboard overlay."
     }
+  ],
+  "groups": [
+    { "title": "General" },
+    { "title": "Visibility" },
+    { "title": "Layout" },
+    { "title": "Appearance" },
+    { "title": "Behavior" }
   ]
 }
