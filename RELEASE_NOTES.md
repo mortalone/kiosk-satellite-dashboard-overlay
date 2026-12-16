@@ -1,4 +1,3 @@
-## Dashboard Overlay v0.1.1
+## Dashboard Overlay v0.1.2
 
-- Fix manifest `commands[].id` field required by Kiosk Satellite Plugin Manager (`No value for id`).
-- Add explicit `groups` metadata for clean settings sections.
+- Add missing `"entities"` capability so all two-way Home Assistant controls (`aktiv`, `transparent`, `placering`, `størrelse`, `opacitet`) and `dashboard_overlay_telemetri` register automatically in Home Assistant.
