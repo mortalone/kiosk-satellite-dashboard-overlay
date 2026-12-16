@@ -462,7 +462,11 @@ public final class DashboardOverlayPlugin implements KioskPlugin {
                 public void onPageLoaded(String url) {
                     lastError = "";
                     lastLoadedAt = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date());
-                    publishTelemetry("SHOWN|" + dashboardUrl + "|" + widthPercent + "x" + heightPercent + "%|loaded=" + lastLoadedAt);
+                    String extra = "";
+                    if (url != null && url.contains("|")) {
+                        extra = "|" + url.substring(url.indexOf('|') + 1);
+                    }
+                    publishTelemetry("SHOWN|" + dashboardUrl + "|" + widthPercent + "x" + heightPercent + "%|loaded=" + lastLoadedAt + extra);
                 }
 
                 @Override

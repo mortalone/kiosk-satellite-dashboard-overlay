@@ -202,8 +202,8 @@ public final class DashboardWebOverlayView extends FrameLayout {
         final boolean transparent = this.transparentBackground;
         final String js = "(function(){"
                 + "var T=" + (transparent ? "true" : "false") + ";"
-                + "var css='html,body{margin:0!important;padding:0!important;overflow:hidden!important;'"
-                + "+(T?'background:transparent!important;--primary-background-color:transparent!important;--secondary-background-color:transparent!important;--card-background-color:transparent!important;--ha-card-background:transparent!important;--ha-card-border-width:0px!important;--ha-card-box-shadow:none!important;':'')"
+                + "var css='html,body{margin:0!important;padding:0!important;overflow:hidden!important;width:100%!important;height:100%!important;'"
+                + "+(T?'background-color:transparent!important;--primary-background-color:transparent!important;--secondary-background-color:transparent!important;--card-background-color:transparent!important;--ha-card-background:transparent!important;--ha-card-border-width:0px!important;--ha-card-box-shadow:none!important;':'')"
                 + "+'}';"
                 + "function injectRoot(root,extra){"
                 + "  if(!root)return;"
@@ -213,19 +213,24 @@ public final class DashboardWebOverlayView extends FrameLayout {
                 + "  s.textContent=css+(extra||'');"
                 + "}"
                 + "injectRoot(document.head,'');"
+                + "var diag=[];"
                 + "function walk(node){"
                 + "  if(!node)return;"
+                + "  var tag=(node.tagName||'').toLowerCase();"
+                + "  if(tag==='calendar-candle-card'||tag==='hui-error-card'){"
+                + "    var r=node.getBoundingClientRect();"
+                + "    diag.push(tag+'('+Math.round(r.width)+'x'+Math.round(r.height)+')');"
+                + "  }"
                 + "  if(node.shadowRoot){"
-                + "    var tag=(node.tagName||'').toLowerCase();"
                 + "    var extra='';"
                 + "    if(tag==='hui-root'){"
-                + "      extra='.header,app-header,.toolbar,.edit-mode{display:none!important;}#view{min-height:100vh!important;height:100vh!important;padding:0!important;margin:0!important;'+(T?'background:transparent!important;':'')+'}';"
+                + "      extra='.header,app-header,.toolbar,.edit-mode{display:none!important;}#view{min-height:100vh!important;height:100vh!important;padding:0!important;margin:0!important;'+(T?'background-color:transparent!important;':'')+'}';"
                 + "    }else if(tag==='ha-drawer'){"
                 + "      extra='aside,.mdc-drawer{display:none!important;}.mdc-drawer-app-content{margin:0!important;padding:0!important;}';"
                 + "    }else if(tag==='home-assistant-main'||tag==='ha-panel-lovelace'||tag==='hui-panel-view'){"
-                + "      extra=':host{--header-height:0px!important;'+(T?'background:transparent!important;':'')+'}';"
-                + "    }else if(T&&(tag==='ha-card'||tag==='calendar-candle-card')){"
-                + "      extra=':host,ha-card,.card,.scene,.wrapper,.container{background:transparent!important;border:none!important;box-shadow:none!important;}';"
+                + "      extra=':host{--header-height:0px!important;'+(T?'background-color:transparent!important;':'')+'}';"
+                + "    }else if(T&&tag==='ha-card'){"
+                + "      extra=':host,ha-card{background-color:transparent!important;border:none!important;box-shadow:none!important;}';"
                 + "    }"
                 + "    injectRoot(node.shadowRoot,extra);"
                 + "    var children=node.shadowRoot.querySelectorAll('*');"
@@ -236,9 +241,16 @@ public final class DashboardWebOverlayView extends FrameLayout {
                 + "  }"
                 + "}"
                 + "walk(document.body);"
+                + "return diag.join(',');"
                 + "})();";
         try {
-            webView.evaluateJavascript(js, null);
+            webView.evaluateJavascript(js, value -> {
+                if (destroyed || listener == null || value == null) return;
+                String clean = value.replace("\"", "").trim();
+                if (!clean.isEmpty() && !"null".equals(clean)) {
+                    listener.onPageLoaded(loadedUrl + "|" + clean);
+                }
+            });
         } catch (Throwable ignored) {}
     }
 }
