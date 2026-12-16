@@ -54,7 +54,6 @@ public final class DashboardWebOverlayView extends FrameLayout {
         webView.setVerticalScrollBarEnabled(false);
         webView.setHorizontalScrollBarEnabled(false);
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
 
         WebSettings ws = webView.getSettings();
         ws.setJavaScriptEnabled(true);
@@ -63,8 +62,7 @@ public final class DashboardWebOverlayView extends FrameLayout {
         ws.setLoadWithOverviewMode(true);
         ws.setUseWideViewPort(true);
         ws.setMediaPlaybackRequiresUserGesture(false);
-        ws.setCacheMode(WebSettings.LOAD_NO_CACHE);
-        try { webView.clearCache(true); } catch (Throwable ignored) {}
+        ws.setCacheMode(WebSettings.LOAD_DEFAULT);
         if (Build.VERSION.SDK_INT >= 21) {
             ws.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         }
@@ -147,6 +145,7 @@ public final class DashboardWebOverlayView extends FrameLayout {
     public void reload() {
         if (destroyed || webView == null) return;
         if (loadedUrl != null && !loadedUrl.isEmpty()) {
+            try { webView.clearCache(true); } catch (Throwable ignored) {}
             webView.reload();
         }
     }
@@ -214,9 +213,10 @@ public final class DashboardWebOverlayView extends FrameLayout {
                 + "  s.textContent=css+(extra||'');"
                 + "}"
                 + "injectRoot(document.head,'');"
-                + "var diag=[location.pathname];"
+                + "var seen=new Set();var diag=[location.pathname];"
                 + "function walk(node){"
-                + "  if(!node)return;"
+                + "  if(!node||seen.has(node))return;"
+                + "  seen.add(node);"
                 + "  var tag=(node.tagName||'').toLowerCase();"
                 + "  if(tag==='calendar-candle-card'){"
                 + "    var r=node.getBoundingClientRect();"

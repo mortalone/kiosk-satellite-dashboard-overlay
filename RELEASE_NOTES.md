@@ -1,4 +1,5 @@
-## Dashboard Overlay v0.1.4
+## Dashboard Overlay v0.1.5
 
-- Force fresh WebView resource loading (`LOAD_NO_CACHE` + `clearCache(true)`) so newly installed HACS/Marketplace cards (like `calendar-candle-card`) load immediately without stale cache errors.
-- Report `location.pathname` and exact `hui-error-card` text in `dashboard_overlay_telemetri` for instant diagnosis.
+- Fix blank/grey WebView rendering on AOSP Android 14 (Raspberry Pi 4) by removing explicit `LAYER_TYPE_HARDWARE` override on the transparent WebView (uses Android's native Chromium compositor).
+- Restore fast `LOAD_DEFAULT` caching while still clearing cache on explicit `reloadOverlay` calls.
+- Deduplicate DOM diagnostic telemetry output.
