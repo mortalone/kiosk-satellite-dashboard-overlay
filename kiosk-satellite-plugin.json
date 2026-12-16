@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "dashboard-overlay",
+  "name": "Dashboard Overlay",
+  "version": "0.1.0",
+  "minAndroidSdk": 26,
+  "entryClass": "me.jxl.kiosk.plugins.dashboardoverlay.DashboardOverlayPlugin",
+  "description": "Floating Home Assistant dashboard overlay for Kiosk Satellite screensavers with transparent background support, configurable size/position/opacity, touch passthrough and two-way HA controls.",
+  "author": "mortalone",
+  "license": "MIT",
+  "capabilities": [
+    "overlay",
+    "host.read"
+  ],
+  "settings": [
+    {
+      "key": "enabled",
+      "type": "boolean",
+      "title": "Enable overlay",
+      "default": true,
+      "group": "General",
+      "description": "Master switch for showing the dashboard overlay."
+    },
+    {
+      "key": "dashboardUrl",
+      "type": "string",
+      "title": "Dashboard path or URL",
+      "default": "/kalenderlys-display/overlay",
+      "group": "General",
+      "description": "Relative HA path (uses Kiosk Satellite local proxy http://127.0.0.1:2325) or a full http(s):// URL."
+    },
+    {
+      "key": "overlayTarget",
+      "type": "select",
+      "title": "Show overlay on",
+      "default": "Screensaver only",
+      "options": [
+        "Screensaver only",
+        "Screensaver + Fotoo",
+        "Always (Screensaver + Dashboards)"
+      ],
+      "group": "General",
+      "description": "Choose when the dashboard overlay is displayed."
+    },
+    {
+      "key": "visibilityEntity",
+      "type": "entity",
+      "includeHidden": true,
+      "title": "Visibility entity (optional)",
+      "default": "",
+      "group": "Visibility",
+      "description": "Optional HA entity that controls when the overlay is visible (leave empty to always allow)."
+    },
+    {
+      "key": "visibilityCondition",
+      "type": "select",
+      "title": "Visibility condition",
+      "default": "Equals",
+      "options": [
+        "Equals",
+        "Not equals",
+        "Not empty"
+      ],
+      "group": "Visibility",
+      "description": "How to evaluate the optional visibility entity state."
+    },
+    {
+      "key": "visibilityValue",
+      "type": "string",
+      "title": "Visibility value",
+      "default": "on",
+      "group": "Visibility",
+      "description": "Expected state of the visibility entity (e.g. on)."
+    },
+    {
+      "key": "position",
+      "type": "select",
+      "title": "Position",
+      "default": "Bottom right",
+      "options": [
+        "Top left",
+        "Top center",
+        "Top right",
+        "Center left",
+        "Center",
+        "Center right",
+        "Bottom left",
+        "Bottom center",
+        "Bottom right"
+      ],
+      "group": "Layout",
+      "description": "Anchor position of the overlay on screen."
+    },
+    {
+      "key": "widthPercent",
+      "type": "number",
+      "title": "Width (%)",
+      "default": 32,
+      "min": 10,
+      "max": 100,
+      "step": 2,
+      "group": "Layout",
+      "description": "Overlay width as a percentage of screen width."
+    },
+    {
+      "key": "heightPercent",
+      "type": "number",
+      "title": "Height (%)",
+      "default": 38,
+      "min": 10,
+      "max": 100,
+      "step": 2,
+      "group": "Layout",
+      "description": "Overlay height as a percentage of screen height."
+    },
+    {
+      "key": "offsetX",
+      "type": "number",
+      "title": "Horizontal margin (dp)",
+      "default": 16,
+      "min": 0,
+      "max": 300,
+      "step": 4,
+      "group": "Layout",
+      "description": "Horizontal inset from the anchored screen edge."
+    },
+    {
+      "key": "offsetY",
+      "type": "number",
+      "title": "Vertical margin (dp)",
+      "default": 16,
+      "min": 0,
+      "max": 300,
+      "step": 4,
+      "group": "Layout",
+      "description": "Vertical inset from the anchored screen edge."
+    },
+    {
+      "key": "opacity",
+      "type": "number",
+      "title": "Opacity (%)",
+      "default": 95,
+      "min": 15,
+      "max": 100,
+      "step": 5,
+      "group": "Appearance",
+      "description": "Overall opacity of the overlay."
+    },
+    {
+      "key": "cornerRadius",
+      "type": "number",
+      "title": "Corner radius (dp)",
+      "default": 16,
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "group": "Appearance",
+      "description": "Rounded corners for the overlay frame."
+    },
+    {
+      "key": "transparentBackground",
+      "type": "boolean",
+      "title": "Transparent HA background",
+      "default": true,
+      "group": "Appearance",
+      "description": "Hide HA top bar/sidebar and make dashboard and card backgrounds transparent so content floats over photos."
+    },
+    {
+      "key": "passThroughTouch",
+      "type": "boolean",
+      "title": "Touch passthrough",
+      "default": true,
+      "group": "Behavior",
+      "description": "Allow taps on the overlay to pass through and wake the screensaver."
+    },
+    {
+      "key": "zoomPercent",
+      "type": "number",
+      "title": "Content zoom (%)",
+      "default": 100,
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "group": "Appearance",
+      "description": "Scale percentage for the rendered dashboard content."
+    },
+    {
+      "key": "refreshIntervalMinutes",
+      "type": "number",
+      "title": "Auto-reload interval (min)",
+      "default": 0,
+      "min": 0,
+      "max": 1440,
+      "step": 15,
+      "group": "Behavior",
+      "description": "Optional periodic WebView reload in minutes (0 disables)."
+    }
+  ],
+  "commands": [
+    {
+      "name": "reloadOverlay",
+      "title": "Reload dashboard overlay",
+      "description": "Reloads the currently displayed dashboard overlay."
+    },
+    {
+      "name": "showOverlay",
+      "title": "Enable dashboard overlay",
+      "description": "Enables the dashboard overlay."
+    },
+    {
+      "name": "hideOverlay",
+      "title": "Disable dashboard overlay",
+      "description": "Disables the dashboard overlay."
+    }
+  ]
+}
