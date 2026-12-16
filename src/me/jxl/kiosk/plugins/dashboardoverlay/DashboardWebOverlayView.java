@@ -63,7 +63,8 @@ public final class DashboardWebOverlayView extends FrameLayout {
         ws.setLoadWithOverviewMode(true);
         ws.setUseWideViewPort(true);
         ws.setMediaPlaybackRequiresUserGesture(false);
-        ws.setCacheMode(WebSettings.LOAD_DEFAULT);
+        ws.setCacheMode(WebSettings.LOAD_NO_CACHE);
+        try { webView.clearCache(true); } catch (Throwable ignored) {}
         if (Build.VERSION.SDK_INT >= 21) {
             ws.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         }
@@ -213,13 +214,20 @@ public final class DashboardWebOverlayView extends FrameLayout {
                 + "  s.textContent=css+(extra||'');"
                 + "}"
                 + "injectRoot(document.head,'');"
-                + "var diag=[];"
+                + "var diag=[location.pathname];"
                 + "function walk(node){"
                 + "  if(!node)return;"
                 + "  var tag=(node.tagName||'').toLowerCase();"
-                + "  if(tag==='calendar-candle-card'||tag==='hui-error-card'){"
+                + "  if(tag==='calendar-candle-card'){"
                 + "    var r=node.getBoundingClientRect();"
-                + "    diag.push(tag+'('+Math.round(r.width)+'x'+Math.round(r.height)+')');"
+                + "    diag.push('candle('+Math.round(r.width)+'x'+Math.round(r.height)+')');"
+                + "  }else if(tag==='hui-error-card'){"
+                + "    var r=node.getBoundingClientRect();"
+                + "    if(r.width>0||r.height>0||diag.length<3){"
+                + "      var txt=(node.shadowRoot?node.shadowRoot.textContent:node.textContent)||'';"
+                + "      txt=txt.replace(/\\s+/g,' ').trim().substring(0,80);"
+                + "      diag.push('err('+Math.round(r.width)+'x'+Math.round(r.height)+'):'+txt);"
+                + "    }"
                 + "  }"
                 + "  if(node.shadowRoot){"
                 + "    var extra='';"
